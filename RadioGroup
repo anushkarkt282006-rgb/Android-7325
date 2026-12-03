@@ -1,0 +1,98 @@
+XML Program
+
+
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Select your course:"
+        android:textSize="22sp" />
+
+    <RadioGroup
+        android:id="@+id/radioGroup"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <RadioButton
+            android:id="@+id/bca"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="BCA" />
+
+        <RadioButton
+            android:id="@+id/bba"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="BBA" />
+
+        <RadioButton
+            android:id="@+id/bcom"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="B.Com" />
+
+    </RadioGroup>
+
+    <Button
+        android:id="@+id/btnSubmit"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Submit" />
+
+</LinearLayout>
+
+
+MainActivity.java
+
+
+package com.example.radiogroupdemo;
+
+import android.os.Bundle;
+import android.widget.Button;
+import android.widget.RadioGroup;
+import android.widget.Toast;
+import androidx.appcompat.app.AppCompatActivity;
+
+public class MainActivity extends AppCompatActivity {
+
+    RadioGroup radioGroup;
+    Button submit;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        radioGroup = findViewById(R.id.radioGroup);
+        submit = findViewById(R.id.btnSubmit);
+
+        submit.setOnClickListener(v -> {
+            int selectedId = radioGroup.getCheckedRadioButtonId();
+
+            if (selectedId == -1) {
+                Toast.makeText(this, "Select a course",
+                        Toast.LENGTH_SHORT).show();
+            } else {
+                String course = "";
+
+                if (selectedId == R.id.bca)
+                    course = "BCA";
+                else if (selectedId == R.id.bba)
+                    course = "BBA";
+                else if (selectedId == R.id.bcom)
+                    course = "B.Com";
+
+                Toast.makeText(this, "Selected: " + course,
+                        Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
+}
