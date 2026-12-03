@@ -1,0 +1,77 @@
+XML Program
+
+
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Select your gender:"
+        android:textSize="22sp" />
+
+    <RadioButton
+        android:id="@+id/radioMale"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Male" />
+
+    <RadioButton
+        android:id="@+id/radioFemale"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Female" />
+
+    <Button
+        android:id="@+id/btnSubmit"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Submit" />
+
+</LinearLayout>
+
+
+MainActibity.java
+
+
+package com.example.radiobuttondemo;
+
+import android.os.Bundle;
+import android.widget.Button;
+import android.widget.RadioButton;
+import android.widget.Toast;
+import androidx.appcompat.app.AppCompatActivity;
+
+public class MainActivity extends AppCompatActivity {
+
+    RadioButton male, female;
+    Button submit;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        male = findViewById(R.id.radioMale);
+        female = findViewById(R.id.radioFemale);
+        submit = findViewById(R.id.btnSubmit);
+
+        submit.setOnClickListener(v -> {
+            if (male.isChecked()) {
+                Toast.makeText(this, "Male Selected",
+                        Toast.LENGTH_SHORT).show();
+            } else if (female.isChecked()) {
+                Toast.makeText(this, "Female Selected",
+                        Toast.LENGTH_SHORT).show();
+            } else {
+                Toast.makeText(this, "Please select an option",
+                        Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
+}
